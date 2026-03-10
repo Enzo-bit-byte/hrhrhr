@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEMON Dashboard</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="img/logo.png" alt="LEMON Logo" class="sidebar-logo">
+            <h2>LEMON</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#features">Why Us</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#eligibility">Eligibility</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="login.html" class="btn btn-login">Log In</a>
+            <a href="login.html" class="btn btn-register">Register</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navbar -->
+        <header class="topbar">
+            <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+            <div class="topbar-info">Welcome to LEMON Microfinance</div>
+        </header>
+
+        <!-- Hero / Stats Section -->
+        <section id="hero" class="dashboard-hero">
+            <h1>Empowering Your Financial <span class="highlight">Dreams</span></h1>
+            <p>Affordable microfinance solutions for Filipino entrepreneurs, families, and communities.</p>
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <h3>50,000+</h3>
+                    <p>Happy Borrowers</p>
+                </div>
+                <div class="stat-card">
+                    <h3>₱2.5B+</h3>
+                    <p>Loans Distributed</p>
+                </div>
+                <div class="stat-card">
+                    <h3>98%</h3>
+                    <p>Repayment Rate</p>
+                </div>
+                <div class="stat-card">
+                    <h3>24/7</h3>
+                    <p>Customer Support</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="dashboard-section">
+            <h2>Our Loan Services</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Business Loans</h3>
+                    <p>Loans designed for entrepreneurs and small business owners in the Philippines.</p>
+                    <button onclick="handleCTA()">Learn More</button>
+                </div>
+                <div class="card">
+                    <h3>Personal Loans</h3>
+                    <p>Cover education, medical expenses, or any personal needs with flexible options.</p>
+                    <button onclick="handleCTA()">Learn More</button>
+                </div>
+                <div class="card">
+                    <h3>Agricultural Loans</h3>
+                    <p>Funds for seeds, equipment, and seasonal crops to boost productivity.</p>
+                    <button onclick="handleCTA()">Learn More</button>
+                </div>
+                <div class="card">
+                    <h3>Educational Loans</h3>
+                    <p>Student loans for tuition, books, and other educational expenses.</p>
+                    <button onclick="handleCTA()">Learn More</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="dashboard-section">
+            <h2>Why Choose LEMON?</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Fast Approval</h3>
+                    <p>Get approved in 24 hours. Quick, transparent financial support.</p>
+                </div>
+                <div class="card">
+                    <h3>Low Interest Rates</h3>
+                    <p>Competitive rates for every Filipino borrower.</p>
+                </div>
+                <div class="card">
+                    <h3>Flexible Payments</h3>
+                    <p>Choose repayment terms that fit your budget.</p>
+                </div>
+                <div class="card">
+                    <h3>Secure</h3>
+                    <p>Bank-level security for your peace of mind.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Eligibility Section -->
+        <section id="about" class="dashboard-section">
+            <h2>About LEMON</h2>
+            <p>Trusted microfinance institution empowering Filipino communities with accessible lending solutions.</p>
+        </section>
+
+        <section id="eligibility" class="dashboard-section">
+            <h2>Loan Eligibility</h2>
+            <ul class="eligibility-list">
+                <li>Valid government-issued ID</li>
+                <li>Proof of Income</li>
+                <li>Recent Identification Photos</li>
+                <li>Completed Application Form</li>
+            </ul>
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>&copy; 2025 LEMON. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

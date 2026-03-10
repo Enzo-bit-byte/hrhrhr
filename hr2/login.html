@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microfinance</title>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<link rel="icon" type="image/png" href="img/logo.png">
+
+<style>
+/* ====== YOUR FULL CSS (INLINE) ====== */
+:root {
+  --brand-green: #2ca078;
+  --brand-yellow: #ffc107;
+  --button-hover: #4fb97a;
+  --input-border: #e5e7eb;
+  --background: #fafafa;
+  --card-bg: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+  --logo-bg: #424242;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+
+.dark-mode {
+  --background:#0a0a0a;
+  --card-bg:#1a1a1a;
+  --text-primary:#f9fafb;
+  --text-secondary:#d1d5db;
+  --text-tertiary:#9ca3af;
+  --input-border:#374151;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family: Arial;
+  background:var(--background);
+  color:var(--text-primary);
+}
+
+/* THEME BUTTON */
+.theme-toggle{
+  position:fixed;
+  top:20px;
+  right:20px;
+  width:44px;height:44px;
+  border-radius:50%;
+  background:var(--card-bg);
+  border:1px solid var(--input-border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+.sun-icon,.moon-icon{
+  position:absolute;
+}
+
+.dark-mode .sun-icon{opacity:0;}
+.dark-mode .moon-icon{opacity:1;}
+.moon-icon{opacity:0;}
+
+/* CONTAINER */
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+/* CARD */
+.auth-card{
+  width:100%;
+  max-width:440px;
+  background:var(--card-bg);
+  padding:40px;
+  border-radius:16px;
+  box-shadow:var(--shadow-lg);
+}
+
+/* LOGO */
+.logo-section{text-align:center;margin-bottom:20px;}
+.logo{width:52px;height:52px;border-radius:12px;}
+.logo-text{font-weight:600;margin-top:6px;}
+
+/* FORM */
+.form{display:flex;flex-direction:column;gap:15px;}
+
+.input-group{display:flex;flex-direction:column;}
+
+.input-wrapper{position:relative;}
+
+.input-field{
+  width:100%;
+  padding:10px 40px;
+  border-radius:10px;
+  border:1px solid var(--input-border);
+}
+
+.input-icon{
+  position:absolute;
+  left:10px;
+  top:10px;
+}
+
+.toggle-password{
+  position:absolute;
+  right:10px;
+  top:8px;
+  border:none;
+  background:none;
+  cursor:pointer;
+}
+
+/* BUTTON */
+.btn{
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.btn-primary{
+  background:var(--brand-green);
+  color:#fff;
+}
+
+/* OTP */
+.otp-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.otp-overlay.active{display:flex;}
+
+.otp-popup{
+  background:var(--card-bg);
+  padding:20px;
+  border-radius:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- THEME -->
+<button class="theme-toggle" id="themeToggle">
+  <i data-lucide="sun" class="sun-icon"></i>
+  <i data-lucide="moon" class="moon-icon"></i>
+</button>
+
+<div class="container">
+<div class="auth-card">
+
+<div class="logo-section">
+  <img src="img/logo.png" class="logo">
+  <div class="logo-text">Microfinance</div>
+</div>
+
+<!-- LOGIN -->
+<form class="form" onsubmit="handleLogin(event)">
+  <div class="input-group">
+    <label>Email</label>
+    <div class="input-wrapper">
+      <i data-lucide="mail" class="input-icon"></i>
+      <input type="email" id="loginEmail" class="input-field" required>
+    </div>
+  </div>
+
+  <div class="input-group">
+    <label>Password</label>
+    <div class="input-wrapper">
+      <i data-lucide="lock" class="input-icon"></i>
+      <input type="password" id="loginPassword" class="input-field" required>
+      <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+        <i data-lucide="eye"></i>
+      </button>
+    </div>
+  </div>
+
+  <button class="btn btn-primary">Sign in</button>
+</form>
+
+</div>
+</div>
+
+<!-- OTP -->
+<div class="otp-overlay" id="otpOverlay">
+  <div class="otp-popup">
+    <h3>Enter OTP</h3>
+    <input type="text">
+  </div>
+</div>
+
+<script>
+lucide.createIcons();
+
+/* DARK MODE */
+document.getElementById("themeToggle").onclick = () => {
+  document.body.classList.toggle("dark-mode");
+};
+
+/* PASSWORD TOGGLE */
+function togglePassword(id){
+  const input=document.getElementById(id);
+  input.type = input.type==="password" ? "text":"password";
+}
+
+/* LOGIN DEMO */
+function handleLogin(e){
+  e.preventDefault();
+  Swal.fire("Login Successful");
+}
+</script>
+
+</body>
+</html>
